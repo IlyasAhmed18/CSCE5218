@@ -9,7 +9,7 @@
 
 This repository contains the source code, data preprocessing pipeline, evaluation scripts, and local prototype demonstration for supervised 15-class plant leaf disease classification (`224 × 224` RGB images). Using 20,624 deduplicated images from the PlantVillage dataset, we benchmark a classical Histogram of Oriented Gradients (HOG) + Linear SVM baseline against a lightweight custom CNN and three ResNet-18 training strategies (Frozen Backbone, Two-Stage Fine-Tuned, and From-Scratch) across clean-test accuracy, macro F1, perturbation robustness (Gaussian blur, reduced luminosity, and rotation), and single-CPU inference latency.
 
-> **Disclaimer:** This is a closed-set research prototype trained on controlled laboratory images. Softmax outputs are uncalibrated scores and should not be used to predict disease severity, localize lesions, or make clinical/agricultural decisions.
+> **Disclaimer:** This is a closed-set research prototype trained on controlled laboratory images. Softmax outputs are uncalibrated scores and should not be used to predict disease severity, localize lesions, or make clinical or agricultural decisions.
 
 ## Repository Structure
 
@@ -19,8 +19,6 @@ This repository contains the source code, data preprocessing pipeline, evaluatio
 | `inspect_dataset.py` | Dataset inspection, class count verification, and partition summary checks |
 | `neural.py` | Custom CNN and ResNet-18 model architectures, preprocessing transforms, data augmentations, training loops, and validation logic |
 | `run_project.py` | Main CLI entry point for model training, clean/perturbed test evaluation, and single-image inference |
-| `leaf_demo.py` | Standard local interactive leaf classification demo |
-| `leaf_demo_pro.py` | Enhanced interactive leaf classification demo interface |
 | `leaf_demo_research.py` | Local browser-based research prototype displaying predicted class labels and softmax scores |
 | `requirements.txt` | Python package dependencies required to run the pipeline |
 | `splits/manifest.csv` | Reproducible dataset partition manifest (file paths, class labels, partitions, SHA-256 hashes) — generated locally |
@@ -63,8 +61,6 @@ CSCE5218/
 ├── inspect_dataset.py
 ├── neural.py
 ├── run_project.py
-├── leaf_demo.py
-├── leaf_demo_pro.py
 ├── leaf_demo_research.py
 ├── requirements.txt
 └── README.md
@@ -160,11 +156,11 @@ Outputs saved inside `runs/final/evaluation/` include metric comparison tables, 
 
 1. Place or extract the trained fine-tuned ResNet-18 checkpoint directory into `~/plant-disease-runs` (`plant-disease-runs` in your user home folder).
 2. Start the local browser application:
-   
+
 ```bash
-   python leaf_demo_research.py
-   
+python leaf_demo_research.py
 ```
+
 3. Open the local URL shown in the terminal to upload leaf images and inspect predicted labels and softmax outputs.
 
 ## Summary of Experimental Results (Held-Out Test Set, N = 3,094)
